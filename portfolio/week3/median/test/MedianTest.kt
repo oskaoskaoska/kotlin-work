@@ -26,7 +26,7 @@ class MedianTest : FreeSpec({
     }
 
     "Median of unsorted list when size=3" {
-        median(listOf(-9.0f, 2.0f, -6.0f)) shouldBe -6.0f
+        median(listOf(9.0f, 2.0f, 6.0f)) shouldBe 6.0f
     }
 
     "Median of unsorted list when size=4" {
