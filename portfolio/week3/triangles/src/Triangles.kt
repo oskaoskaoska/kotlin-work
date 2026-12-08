@@ -13,7 +13,7 @@ fun isValidTriangle(triangle: Triangle): Boolean {
 }
 
 fun triangleArea(triangle: Triangle): Double {
-    // validate triangle first now
+    // validate triangle first
     require(isValidTriangle(triangle)) { "Invalid triangle side lengths: $triangle" }
     val (a, b, c) = triangle
     val s = (a + b + c) / 2.0

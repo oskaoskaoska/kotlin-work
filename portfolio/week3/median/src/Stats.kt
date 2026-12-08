@@ -1,5 +1,6 @@
 // Task 7.7.1: statistics functions
 fun median(data: List<Float>): Float {
+    // otherwise out of bounds
     require(data.size > 0) { "Cant compute median of empty list" }
     // needs to be sorted for median
     val sorted = data.sorted()

@@ -10,18 +10,21 @@ class ToDoList() {
     private val items = mutableListOf<ToDoItem>()
 
     val size get() = items.size
-    val notStarted get() = 0   // compute no. of items with NotStarted status
-    val inProgress get() = 0   // compute no. of items with InProgress status
-    val done get() = 0         // compute no. of items with Done status
-    val overdue get() = 0      // compute no. of overdue items
+    val notStarted get() = items.count { it.status == ItemStatus.NotStarted }  // compute no. of items with NotStarted status
+    val inProgress get() = items.count { it.status == ItemStatus.InProgress }  // compute no. of items with InProgress status
+    val done get() = items.count { it.status == ItemStatus.Done }         // compute no. of items with Done status
+    val overdue get() = items.count {it.isOverdue()}      // compute no. of overdue items
 
     constructor(filename: String): this() {
         load(filename)
     }
 
+    // reverse of save(): line by line split into 3 parts and convert to ToDoItem and then add to ToDoList
     fun load(filename: String) {
-        // Implement code to read To Do list from a file here
-        // See data/to-do.csv for an example of the format
+        Path(filename).forEachLine { line -> // names current line "line"
+            val (date, status, description) = line.split(":", limit = 3)
+            add(ToDoItem(LocalDate.parse(date), ItemStatus.valueOf(status), description)) // 
+        }
     }
 
     fun save(filename: String) {
@@ -34,21 +37,22 @@ class ToDoList() {
 
     fun add(vararg item: ToDoItem) = item.forEach { items.add(it) }
 
+    // clears list then adds back remaining and returns true if any were removed
     fun deleteDone(): Boolean {
-        // Write code here to remove items with status of Done
-        // Return true if any were removed, false if none were removed
-        return false
+        val remaining = items.filter { it.status != ItemStatus.Done }
+        val removed = remaining.size < items.size 
+        items.clear()
+        items.addAll(remaining)
+        return removed
     }
 
     fun getItems(status: ItemStatus? = null): List<ToDoItem> {
-        // Write code here to return a list of items with the matching
-        // status, or a list of all items if status argument is null
-        return emptyList()
+        // null means no filter so return all items
+        return items.filter { status == null || it.status == status }
     }
 
     fun getItemsDueOn(date: LocalDate): List<ToDoItem> {
-        // Write code here to return a list of items
-        // that are due on the specified date
-        return emptyList()
+        // true for items where due date = given date
+        return items.filter { it.dueDate == date }
     }
 }
